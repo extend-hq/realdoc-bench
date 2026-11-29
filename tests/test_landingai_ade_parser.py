@@ -39,7 +39,8 @@ def _payload() -> dict[str, Any]:
     return {
         "result": {
             "markdown": "**Invoice**\n\n- [x] Paid\n\n<table><tr><td>Total</td><td>10.00</td></tr></table>",
-            "metadata": {"page_count": 2, "billing": {"service_tier": "standard", "total_credits": 3.0}},
+            "metadata": {"page_count": 2, "model_version": "dpt-3-pro-20261111", "failed_pages": [],
+                         "billing": {"service_tier": "standard", "total_credits": 3.0}},
         }
     }
 
@@ -58,6 +59,7 @@ def test_landingai_ade_parser_returns_job_markdown(tmp_path: Path, monkeypatch) 
     assert result.page_count == 2
     assert result.pages_processed == 2
     assert result.cost_estimate_usd == pytest.approx(0.03)
+    assert result.raw == {"model_version": "dpt-3-pro-20261111", "credits": 3.0, "page_count": 2, "failed_pages": []}
     kwargs = parser._client.v2.parse_jobs.create_kwargs
     assert kwargs["model"] == "dpt-3-pro-20261111"
     assert kwargs["service_tier"] == "standard"

@@ -105,12 +105,19 @@ class LandingAIADEParser(ParseProvider):
         metadata = payload.get("metadata") or {}
         pages = metadata.get("page_count")
         pages = pages if isinstance(pages, int) and pages > 0 else None
+        credits = _credits(metadata)
         return ParseResult(
             markdown=payload.get("markdown") or "",
             page_count=pages,
             latency_sec=latency,
-            cost_estimate_usd=credit_cost(self.name, credits=_credits(metadata)),
+            cost_estimate_usd=credit_cost(self.name, credits=credits),
             pages_processed=pages,
+            raw={
+                "model_version": metadata.get("model_version"),
+                "credits": credits,
+                "page_count": pages,
+                "failed_pages": list(metadata.get("failed_pages") or []),
+            },
             provider=self.name,
             version=self.version,
             config_hash=self.config_hash(),
