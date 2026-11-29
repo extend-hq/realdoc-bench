@@ -25,6 +25,7 @@ Each mode reports cost and latency alongside quality.
 | Extend Parse Light 1.0 † | 91.3% | 84.2% |
 | GPT-6.1 Terra † | 90.9% | 84.4% |
 | GPT-6 Astra † | 90.8% | 84.5% |
+| LandingAI ADE (DPT-3 Pro) ‡ | 90.7% | 84.1% |
 | GPT-6.1 Sol † | 90.4% | 83.9% |
 | Gemini 3.5 Flash | 89.3% | 82.2% |
 | LlamaParse | 89.2% | 80.8% |
@@ -35,6 +36,8 @@ Each mode reports cost and latency alongside quality.
 | AWS Textract | 70.7% | 54.0% |
 
 † From a 2026-11-05 run; other rows are from earlier runs. Reruns move scores by about a point, so compare rows within the same run when the gap is small.
+
+‡ From a 2026-11-28 run by LandingAI (model `dpt-3-pro-20261111`, standard tier, default options), scored with this harness's Gemini 3 Flash prompt and settings, called through LandingAI's model gateway. 7 documents returned a failed page with no content and are counted. Predictions, raw responses and method: [landing-ai/agentic-document-extraction-benchmarks](https://github.com/landing-ai/agentic-document-extraction-benchmarks/tree/main/benchmarks/realdocbench).
 
 ## Layout Leaderboard
 | **Model** | **N** | **Strict F1** | **Adjusted F1** | **Macro F1** | **Precision** | **Recall** |
@@ -55,7 +58,7 @@ uv sync
 All secrets load from `.env` (or `.env.local` for machine-specific overrides; gitignored, wins on conflict) at the repo root — auto-loaded by the CLI. See [`.env.example`](.env.example) for the full list of supported variables. Keys needed per command:
 
 - `score` — `GEMINI_API_KEY` (or `GOOGLE_API_KEY`)
-- `parse` — whatever the parsers require: `EXTEND_API_KEY`, `OPENAI_API_KEY`, `LLAMA_CLOUD_API_KEY`, `MISTRAL_API_KEY`, AWS / Azure creds, …
+- `parse` — whatever the parsers require: `EXTEND_API_KEY`, `OPENAI_API_KEY`, `ADE_API_KEY`, `LLAMA_CLOUD_API_KEY`, `MISTRAL_API_KEY`, AWS / Azure creds, …
 - `download` and the layout dataset fetch — no key needed (the datasets are public)
 
 **Dataset overrides** — point `REALDOC_BENCH_DATASET_EXTEND_AI_REALDOCBENCH_LAYOUT` at a local snapshot to skip the HF download.
@@ -77,6 +80,8 @@ realdoc-bench evaluate parse --run-dir runs/qa -p mistral_ocr_4
 # Extend Parse Auto and OpenAI models (openai_gpt_6_astra, openai_gpt_6_1_sol,
 # openai_gpt_6_1_terra, openai_gpt_6_luna):
 realdoc-bench evaluate parse --run-dir runs/qa -p extend_auto_v1_0_0 -p openai_gpt_6_1_sol
+# LandingAI ADE (DPT-3 Pro, Parse Jobs API):
+realdoc-bench evaluate parse --run-dir runs/qa -p landingai_ade
 
 # 3. Score every (question × parser) pair with Gemini 3 Flash + deep_equal
 #    No -p means: score every parser found under <run-dir>/parses/
