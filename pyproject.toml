@@ -23,6 +23,7 @@ dependencies = [
     "google-genai>=0.3",
     "openai>=1.40",
     "extend-ai>=0.10",
+    "landingai-ade>=1.18",
     "Pillow>=10.3",
     "httpx>=0.27",
 ]

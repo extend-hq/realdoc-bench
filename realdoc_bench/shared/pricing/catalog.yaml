@@ -28,6 +28,9 @@ llamaparse:                         {unit: page,   usd: 0.0125}
 llamaparse_cost_effective:          {unit: page,   usd: 0.00375}
 # Mistral OCR 4 API: $4 / 1,000 pages.
 mistral_ocr_4:                      {unit: page,   usd: 0.004}
+# LandingAI ADE: billed in credits at $0.01/credit list price; DPT-3 Pro
+# parse reports metadata.billing.total_credits per job.
+landingai_ade:                      {unit: credits, usd_per_credit: 0.010}
 
 # ── VLMs invoked as parse providers (token billing) ─────────────────────────
 # Gemini 3.5 Flash standard pay-as-you-go: $1.50 / 1M input, $9.00 / 1M output.
