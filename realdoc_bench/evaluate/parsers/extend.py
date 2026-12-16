@@ -235,3 +235,27 @@ class ExtendPerformanceV2(_ExtendParserBase):
     engine = "parse_performance"
     engine_version = "2.0.0"
     config_extra = _PERFORMANCE_V2_CONFIG_EXTRA
+
+
+@register_parser("extend_performance_v2_5_0", version="2.5.0")
+class ExtendPerformanceV25(ExtendPerformanceV2):
+    """Performance v2.5.0 with the same config as ``extend_performance_v2_0_0``."""
+
+    engine_version = "2.5.0"
+
+
+@register_parser("extend_light_v1_5_0", version="1.5.0")
+class ExtendLightV15(ExtendLightV1):
+    """Parse Light v1.5.0 with the same config as ``extend_light_v1_0_0``."""
+
+    engine_version = "1.5.0"
+
+
+@register_parser("extend_auto_v1_5_0", version="1.5.0")
+class ExtendAutoV15(ExtendAutoV1):
+    """Parse Auto v1.5.0 (routes between Light 1.5.0 and Performance 2.5.0).
+
+    Same config as ``extend_auto_v1_0_0``; cost comes from the credits the run reports.
+    """
+
+    engine_version = "1.5.0"

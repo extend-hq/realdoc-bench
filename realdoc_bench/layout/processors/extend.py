@@ -104,3 +104,10 @@ class ExtendV2(_ExtendBase):
         },
         "advancedOptions": {"pageRotationEnabled": True},
     }
+
+
+@register_layout_processor("extend_v2_5_0", version="2.5.0")
+class ExtendV25(ExtendV2):
+    """Performance v2.5.0 with the same config as ``extend_v2_0_0``."""
+
+    engine_version = "2.5.0"
