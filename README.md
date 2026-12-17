@@ -19,7 +19,10 @@ Each mode reports cost and latency alongside quality.
 | Parser | Per-field Accuracy | Per-question Accuracy |
 | --- | ---: | ---: |
 | **Extend Parse 2.0** | **96.0%** | **90.9%** |
+| Extend Parse Auto 1.5 ‡ | 94.6% | 89.5% |
+| Extend Parse 2.5 ‡ | 94.6% | 88.9% |
 | Extend Parse Auto 1.0 † | 94.4% | 88.3% |
+| Extend Parse Light 1.5 ‡ | 94.0% | 87.5% |
 | LlamaParse (Agentic) | 92.2% | 84.5% |
 | Reducto (Agentic) | 91.4% | 83.8% |
 | Extend Parse Light 1.0 † | 91.3% | 84.2% |
@@ -34,16 +37,19 @@ Each mode reports cost and latency alongside quality.
 | GPT-6 Luna † | 88.4% | 79.9% |
 | AWS Textract | 70.7% | 54.0% |
 
-† From a 2026-11-05 run; other rows are from earlier runs. Reruns move scores by about a point, so compare rows within the same run when the gap is small.
+† From a 2026-11-05 run. ‡ From a 2026-12-16 run. Other rows are from earlier runs. Reruns move scores by about a point, so compare rows within the same run when the gap is small.
 
 ## Layout Leaderboard
 | **Model** | **N** | **Strict F1** | **Adjusted F1** | **Macro F1** | **Precision** | **Recall** |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Extend Parse 2.0** | 1500 | **0.781** | **0.847** | 0.702 | 0.818 | 0.748 |
+| **Extend Parse 2.5** ‡ | 1500 | **0.791** | **0.843** | 0.693 | 0.825 | 0.760 |
 | **AWS Textract** | 1500 | **0.626** | **0.709** | 0.526 | 0.598 | 0.656 |
 | **Paddle OCR VL 1.5** | 1500 | **0.584** | **0.684** | 0.450 | 0.661 | 0.524 |
 | **Azure DI** | 1500 | **0.558** | **0.687** | 0.521 | 0.492 | 0.644 |
 | **dots.mocr** | 1500 | **0.238** | **0.320** | 0.188 | 0.225 | 0.253 |
+
+‡ From a 2026-12-16 run; other rows are from earlier runs.
 
 ## Installation
 ```bash
